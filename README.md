@@ -3,9 +3,9 @@
 <h1 align="center"><a href="https://github.com/HaLTic/VoiceDirect/releases/latest/download/VoiceDirect-Apple-Silicon.zip">Download Here</a></h1>
 <p align="center">Apple Silicon · macOS 13 or later · ZIP</p>
 
-# VoiceDirect for macOS — Unblock Discord voice chat in the UAE without a VPN
+# VoiceDirect — Unofficial Drover for macOS
 
-VoiceDirect helps the Discord desktop app connect to voice channels on Apple Silicon Macs. It works locally without a VPN or remote proxy. Results can vary by network.
+**Unblock Discord voice chat in the UAE without a VPN.** VoiceDirect is an independent app for Apple Silicon Macs that works locally with the Discord desktop client. Results can vary by network.
 
 VoiceDirect was **vibe coded** with ChatGPT and Codex.
 
