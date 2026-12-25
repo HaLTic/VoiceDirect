@@ -4,6 +4,8 @@
 
 VoiceDirect is a native Apple Silicon app that helps the Discord desktop client establish a voice connection. It runs a local helper at login, shows the latest voice connection event, and lets you pause or resume the helper. You can close the window while the helper runs.
 
+**Credit to [@hdrover](https://github.com/hdrover)** for [Discord Drover](https://github.com/hdrover/discord-drover). VoiceDirect adapts Drover’s Direct mode approach to voice discovery for macOS.
+
 **[Download VoiceDirect for Apple Silicon](https://github.com/HaLTic/VoiceDirect/releases/latest/download/VoiceDirect-Apple-Silicon.zip)** · [Release notes and checksums](https://github.com/HaLTic/VoiceDirect/releases/latest)
 
 ## Install
@@ -62,4 +64,7 @@ Quit VoiceDirect, run [Uninstall.command](agent/Uninstall.command) from the extr
 
 ## Credits
 
-The discovery behavior was inspired by [Discord Drover](https://github.com/hdrover/discord-drover). Local traffic forwarding uses [Mitmproxy Redirector](https://github.com/mitmproxy/mitmproxy_rs) from [mitmproxy-macos 0.12.16](https://pypi.org/project/mitmproxy-macos/0.12.16/). The app includes third-party notices in the VoiceDirect menu. This independent project has no affiliation with Discord or mitmproxy.
+- **[Discord Drover](https://github.com/hdrover/discord-drover)** by [@hdrover](https://github.com/hdrover) provided the model for how VoiceDirect handles Discord’s initial UDP voice requests. Drover runs on Windows. VoiceDirect implements the technique in Rust on Apple Silicon.
+- Local traffic forwarding uses [Mitmproxy Redirector](https://github.com/mitmproxy/mitmproxy_rs) from [mitmproxy-macos 0.12.16](https://pypi.org/project/mitmproxy-macos/0.12.16/). The app includes third-party notices in the VoiceDirect menu.
+
+This independent project has no affiliation with Discord or mitmproxy.
