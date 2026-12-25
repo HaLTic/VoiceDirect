@@ -1,0 +1,65 @@
+<p align="center"><img src="app/Icon.png" width="96" height="96" alt=""></p>
+
+# VoiceDirect
+
+VoiceDirect is a native Apple Silicon app that helps the Discord desktop client establish a voice connection. It runs a local helper at login, shows the latest voice connection event, and lets you pause or resume the helper. You can close the window while the helper runs.
+
+**[Download VoiceDirect for Apple Silicon](https://github.com/HaLTic/VoiceDirect/releases/latest/download/VoiceDirect-Apple-Silicon.zip)** · [Release notes and checksums](https://github.com/HaLTic/VoiceDirect/releases/latest)
+
+## Install
+
+You need an Apple Silicon Mac running macOS 13 or later, the Discord desktop app, and permission to install a network extension. The packaged app includes the helper and Redirector. You can install it without a compiler or Terminal.
+
+1. Unzip **VoiceDirect-Apple-Silicon.zip**, move **VoiceDirect.app** to Applications, and open it.
+2. Choose **Install**. If the helper is already running, VoiceDirect shows its status automatically.
+3. Review the macOS prompts. Approve **Mitmproxy Redirector** only if you trust it. On macOS 15, look under **System Settings → General → Login Items & Extensions → Network Extensions**.
+4. Open Discord and join a new voice channel. Check that both participants can hear each other.
+
+VoiceDirect uses an ad hoc signature and has no Apple notarization. macOS may block a downloaded copy. You can review and build the source below. Keep macOS security protections enabled.
+
+## What the status means
+
+| Window message | What to check |
+| --- | --- |
+| Waiting for Discord | Open the desktop app. Browser calls are outside the helper’s scope. |
+| Connecting to Redirector | Review extension approval and check for another active capture tool. |
+| Ready for Discord | The helper sent its process filter. Join a new channel to test it. |
+| Waiting for a reply | The helper recognized a discovery request. Check the event time and try a fresh connection. |
+| Voice reply received | The voice server answered the last discovery request. Check two-way audio in Discord. |
+
+**Pause** stops the login agent until you choose **Resume** or log in again. Pausing during a call can interrupt it. The status is a record of the last event and can outlast a call.
+
+## Network access and privacy
+
+The signed Mitmproxy Redirector extension has system-level network access. VoiceDirect selects the Discord desktop process and its helpers, including non-voice TCP and UDP traffic. The Rust helper checks each flow against the selected process IDs, forwards TCP bytes without TLS decryption, and handles voice discovery over a local UDP socket. The helper assumes a single destination per UDP flow.
+
+VoiceDirect does not install a root certificate, modify the Discord app, or use a remote proxy. Its status file contains a timestamp and a short message. The helper does not log packet contents, audio, or Discord credentials. The OS and other apps can keep their own diagnostics. Use it only where permitted. Network compatibility varies.
+
+## Build and test
+
+Use an Apple Silicon Mac with Xcode or compatible Apple developer tools, Swift 6, a current stable Rust toolchain with Cargo, and Python 3. The first build fetches locked Rust dependencies and the pinned upstream package from PyPI.
+
+```sh
+git clone https://github.com/HaLTic/VoiceDirect.git
+cd VoiceDirect
+./scripts/build.sh
+```
+
+The build runs eight tests, verifies the dependency checksum and signatures, generates the icon and notices, and tests installation in a temporary folder. It reads the current helper status if installed. It leaves the active login agent and network settings alone. The final step unzips and verifies the signed bundle.
+
+The release files are `dist/VoiceDirect-Apple-Silicon.zip` and `dist/SHA256SUMS`. To check a download, put both files in the same directory and run `shasum -a 256 -c SHA256SUMS` there.
+
+| Source | Purpose |
+| --- | --- |
+| [app](app/) | SwiftUI window, setup, lifecycle controls, and icon generator |
+| [agent/src](agent/src/) | Rust relay, IPC framing, Objective-C Discord process observer, and tests |
+| [agent/Install.command](agent/Install.command) | Standalone helper installer for development, separate from the app build |
+| [scripts](scripts/) | App packaging, integration checks, and third-party notices |
+
+## Remove
+
+Quit VoiceDirect, run [Uninstall.command](agent/Uninstall.command) from the extracted source tree with [common.sh](agent/common.sh) beside it, and move VoiceDirect.app to the Trash. The script removes the per-user login item and helper under `~/Library/Application Support/VoiceDirect`. If no other software uses Mitmproxy Redirector, disable its network extension and remove its app from Applications. Reopen Discord to reconnect.
+
+## Credits
+
+The discovery behavior was inspired by [Discord Drover](https://github.com/hdrover/discord-drover). Local traffic forwarding uses [Mitmproxy Redirector](https://github.com/mitmproxy/mitmproxy_rs) from [mitmproxy-macos 0.12.16](https://pypi.org/project/mitmproxy-macos/0.12.16/). The app includes third-party notices in the VoiceDirect menu. This independent project has no affiliation with Discord or mitmproxy.

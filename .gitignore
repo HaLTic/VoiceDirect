@@ -1,0 +1,10 @@
+/build/
+/dist/
+/agent/target/
+.DS_Store
+*.xcuserstate
+*.xcuserdatad/
+*.dSYM/
+*.app/
+*.zip
+*.whl

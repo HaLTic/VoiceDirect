@@ -1,0 +1,17 @@
+[package]
+name = "voice-direct"
+version = "0.1.2"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+tokio = { version = "=1.48.0", features = ["rt", "macros", "net", "time", "sync", "process", "io-util", "signal"] }
+prost = "=0.14.1"
+tempfile = "=3.23.0"
+
+[profile.release]
+lto = "thin"
+opt-level = "s"
+strip = true
+codegen-units = 1
