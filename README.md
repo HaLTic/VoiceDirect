@@ -1,8 +1,10 @@
 <p align="center"><img src="app/Icon.png" width="96" height="96" alt=""></p>
 
-# VoiceDirect
+# VoiceDirect for macOS — Unblock Discord voice chat in the UAE without a VPN
 
-VoiceDirect is a native Apple Silicon app that helps the Discord desktop client establish a voice connection. It runs a local helper at login, shows the latest voice connection event, and lets you pause or resume the helper. You can close the window while the helper runs.
+VoiceDirect helps the Discord desktop app connect to voice channels on Apple Silicon Macs. It works locally without a VPN or remote proxy. Results can vary by network.
+
+The helper starts at login and keeps running when you close the window. Open VoiceDirect to check the latest voice connection event, pause the helper, or resume it.
 
 **Credit to [@hdrover](https://github.com/hdrover)** for [Discord Drover](https://github.com/hdrover/discord-drover). VoiceDirect adapts Drover’s Direct mode approach to voice discovery for macOS.
 
