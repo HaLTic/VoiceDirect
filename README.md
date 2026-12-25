@@ -1,7 +1,7 @@
 <p align="center"><img src="app/Icon.png" width="96" height="96" alt=""></p>
 
-<h1 align="center"><a href="https://github.com/HaLTic/VoiceDirect/releases/latest/download/VoiceDirect-Apple-Silicon.zip">Download Here</a></h1>
-<p align="center">Apple Silicon · macOS 13 or later · ZIP</p>
+<h1 align="center"><a href="https://github.com/HaLTic/VoiceDirect/releases/latest/download/VoiceDirect-Apple-Silicon.dmg">Download Here</a></h1>
+<p align="center">Apple Silicon · macOS 13 or later · DMG</p>
 
 # VoiceDirect — Discord Drover for macOS
 
@@ -13,16 +13,17 @@ The helper starts at login and keeps running when you close the window. Open Voi
 
 **Credit to [@hdrover](https://github.com/hdrover)** for [Discord Drover](https://github.com/hdrover/discord-drover). VoiceDirect adapts Drover’s Direct mode approach to voice discovery for macOS.
 
-**[Download VoiceDirect for Apple Silicon](https://github.com/HaLTic/VoiceDirect/releases/latest/download/VoiceDirect-Apple-Silicon.zip)** · [Release notes and checksums](https://github.com/HaLTic/VoiceDirect/releases/latest)
+**[Download VoiceDirect for Apple Silicon](https://github.com/HaLTic/VoiceDirect/releases/latest/download/VoiceDirect-Apple-Silicon.dmg)** · [Release notes and checksums](https://github.com/HaLTic/VoiceDirect/releases/latest)
 
 ## Install
 
 You need an Apple Silicon Mac running macOS 13 or later, the Discord desktop app, and permission to install a network extension. The packaged app includes the helper and Redirector. You can install it without a compiler or Terminal.
 
-1. Unzip **VoiceDirect-Apple-Silicon.zip**, move **VoiceDirect.app** to Applications, and open it.
-2. Choose **Install**. If the helper is already running, VoiceDirect shows its status automatically.
-3. Review the macOS prompts. Approve **Mitmproxy Redirector** only if you trust it. On macOS 15, look under **System Settings → General → Login Items & Extensions → Network Extensions**.
-4. Open Discord and join a new voice channel. Check that both participants can hear each other.
+1. Open **VoiceDirect-Apple-Silicon.dmg** and drag **VoiceDirect** onto the **Applications** folder in the window.
+2. Eject the VoiceDirect disk image and open **VoiceDirect** from Applications.
+3. Choose **Install**. If the helper is already running, VoiceDirect shows its status automatically.
+4. Review the macOS prompts. Approve **Mitmproxy Redirector** only if you trust it. On macOS 15, look under **System Settings → General → Login Items & Extensions → Network Extensions**.
+5. Open Discord and join a new voice channel. Check that both participants can hear each other.
 
 VoiceDirect uses an ad hoc signature and has no Apple notarization. macOS may block a downloaded copy. You can review and build the source below. Keep macOS security protections enabled.
 
@@ -46,7 +47,7 @@ VoiceDirect does not install a root certificate, modify the Discord app, or use 
 
 ## Build and test
 
-Use an Apple Silicon Mac with Xcode or compatible Apple developer tools, Swift 6, a current stable Rust toolchain with Cargo, and Python 3. The first build fetches locked Rust dependencies and the pinned upstream package from PyPI.
+Use an Apple Silicon Mac with Xcode or compatible Apple developer tools, Swift 6, a current stable Rust toolchain with Cargo, and Python 3. The first build fetches locked Rust dependencies, the pinned Redirector package, and two Python packages for the Finder layout in a project-local virtual environment.
 
 ```sh
 git clone https://github.com/HaLTic/VoiceDirect.git
@@ -54,9 +55,9 @@ cd VoiceDirect
 ./scripts/build.sh
 ```
 
-The build runs eight tests, verifies the dependency checksum and signatures, generates the icon and notices, and tests installation in a temporary folder. It reads the current helper status if installed. It leaves the active login agent and network settings alone. The final step unzips and verifies the signed bundle.
+The build runs eight tests, verifies the dependency checksum and signatures, generates the icon and notices, and tests installation in a temporary folder. It reads the current helper status if installed. It leaves the active login agent and network settings alone. The build creates a compressed DMG, mounts it read-only, and verifies the app signature, file contents, Applications shortcut, and Finder layout before ejecting it.
 
-The release files are `dist/VoiceDirect-Apple-Silicon.zip` and `dist/SHA256SUMS`. To check a download, put both files in the same directory and run `shasum -a 256 -c SHA256SUMS` there.
+The release files are `dist/VoiceDirect-Apple-Silicon.dmg` and `dist/SHA256SUMS`. To check a download, put both files in the same directory and run `shasum -a 256 -c SHA256SUMS` there.
 
 | Source | Purpose |
 | --- | --- |

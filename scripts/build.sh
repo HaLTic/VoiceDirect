@@ -8,6 +8,10 @@ root="$PWD"
   exit 1
 }
 mkdir -p build dist
+if [[ ! -x build/dmg-env/bin/python ]]; then
+  python3 -m venv build/dmg-env
+fi
+build/dmg-env/bin/python -m pip install --disable-pip-version-check -r scripts/dmg-requirements.txt
 stage="$(mktemp -d "$root/build/package.XXXXXXXX")"
 app="$stage/VoiceDirect.app"
 bin="$app/Contents/MacOS"
@@ -57,12 +61,7 @@ done
 codesign --force --sign - --timestamp=none "$app"
 codesign --verify --deep --strict "$app"
 "$bin/VoiceDirect" --verify-only
-asset=VoiceDirect-Apple-Silicon.zip
-ditto -c -k --keepParent --norsrc "$app" "$stage/$asset"
-ditto -x -k "$stage/$asset" "$stage/verify"
-codesign --verify --deep --strict "$stage/verify/VoiceDirect.app"
-diff -qr "$app" "$stage/verify/VoiceDirect.app"
-mv "$stage/$asset" dist/
-(cd dist && shasum -a 256 "$asset" > SHA256SUMS && shasum -a 256 -c SHA256SUMS)
+build/dmg-env/bin/python scripts/package_dmg.py "$app"
+(cd dist && shasum -a 256 -c SHA256SUMS)
 echo "App built at $app"
-echo "Release ZIP and checksums are in $root/dist"
+echo "Release DMG and checksum are in $root/dist"
