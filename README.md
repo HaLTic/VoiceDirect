@@ -4,6 +4,8 @@
 
 VoiceDirect helps the Discord desktop app connect to voice channels on Apple Silicon Macs. It works locally without a VPN or remote proxy. Results can vary by network.
 
+VoiceDirect was **vibe coded** with ChatGPT and Codex.
+
 The helper starts at login and keeps running when you close the window. Open VoiceDirect to check the latest voice connection event, pause the helper, or resume it.
 
 **Credit to [@hdrover](https://github.com/hdrover)** for [Discord Drover](https://github.com/hdrover/discord-drover). VoiceDirect adapts Drover’s Direct mode approach to voice discovery for macOS.
